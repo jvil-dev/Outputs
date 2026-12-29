@@ -1,0 +1,15 @@
+# Weekly dependency updates. Actions are grouped into one PR a week; a package ecosystem groups its
+# minor and patch updates into one PR and opens a PR of its own for each major update.
+# Titles read "chore(deps): ..."; Dependabot adds the colon after the prefix.
+# Every Dependabot PR still needs the developer's explicit approval before merge.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,6 +1,11 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Profile: tool
+
+## Outputs
+
+A native macOS app that plays a media file and sends each audio track to one or two output devices, with a
+per-output delay to line them up. A side project, public and open source.
 
 ## Layout
 
@@ -10,7 +15,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+Run `scripts/check.sh` before reporting work done, and show its output. CI runs the same script.
+
 ```
+scripts/check.sh
 xcodebuild -project Outputs.xcodeproj -scheme Outputs -destination 'platform=macOS' build
 xcodebuild -project Outputs.xcodeproj -scheme Outputs -destination 'platform=macOS' test
 xcodebuild -project Outputs.xcodeproj -scheme Outputs -destination 'platform=macOS' test -only-testing:OutputsTests/TimeFormattingTests/zero
@@ -30,3 +38,13 @@ Planned engine design, mirroring `legacy/electron/renderer/audio-engine.js`:
 - Video is a muted `AVPlayer` snapped to the audio clock when drift exceeds 50 ms.
 
 No third-party dependencies. No user accounts, cloud, or telemetry.
+
+## Rules of this repository
+
+- A tool-profile repository (the `lifecycle` skill): `main` is the only long-lived branch. Every
+  change is a short branch and a pull request into `main`; no issue, design, plan or risk label is
+  required.
+- Branches are `<type>/<short-description>` with types `feat`, `fix`, `chore`, `refactor`. Commits and
+  pull request titles are `type(scope): imperative summary`; `docs` and `ci` are also commit types.
+- Claude opens pull requests as `ultron-claude[bot]`, with `jvil-dev` as reviewer:
+  `GH_TOKEN="$(~/.claude/scripts/claude-gh-token.sh jvil-dev/Outputs)" gh ...`

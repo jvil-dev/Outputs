@@ -1,0 +1,6 @@
+# Generated files: GitHub hides them in diffs.
+# Add the project's own lines at the end of the file. Template lines come first, and a template
+# update adds new ones directly below this comment, so `copier update` merges both.
+.copier-answers.yml linguist-generated=true
+Package.resolved linguist-generated=true
+

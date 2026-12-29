@@ -1,16 +1,59 @@
+# CI for a tool-profile repository: one required "CI Gate" check over scripts/check.sh. No policy or
+# size job: a tool's pull requests carry no issue number or risk class.
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+
+# A newer event for the same pull request replaces the run in progress, so the gate always reports
+# the latest commit.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SCHEME: "Outputs"
+  DESTINATION: "platform=macOS"
 
 jobs:
-  build:
+  checks:
+    name: Checks
+    # The project file needs Xcode 16 or later; macos-26 carries Xcode 26.
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
-      - name: Build
-        run: xcodebuild -project Outputs.xcodeproj -scheme Outputs -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
-      - name: Test
-        run: xcodebuild -project Outputs.xcodeproj -scheme Outputs -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
+        with:
+          persist-credentials: false
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+      # scripts/check.sh for this stack runs swiftlint --strict when it is installed (N/A otherwise),
+      # then: xcodebuild test -scheme "$SCHEME" -destination "$DESTINATION"
+      #   -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
+      # SCHEME and DESTINATION come from the env block above; check.sh falls back to the same values.
+      # The same script the developer and Claude run before every commit.
+      - run: scripts/check.sh
+      - name: No conflict markers
+        # A conflict marker or a .rej file that `copier update` left behind. The .rej files are
+        # searched by name only: their content is a rejected hunk, not a marker.
+        run: |
+          if git grep -nE '^(<<<<<<<|>>>>>>>) ' -- . ':!*.rej'; then exit 1; fi
+          rejects="$(git ls-files --cached --others --exclude-standard '*.rej')"
+          if [ -n "$rejects" ]; then echo "$rejects"; exit 1; fi
+
+  ci-gate:
+    name: CI Gate
+    if: always()
+    needs: [checks]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify no job failed
+        run: |
+          if ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}; then
+            echo "A required job failed or was cancelled."
+            exit 1
+          fi
+          echo "All jobs passed."

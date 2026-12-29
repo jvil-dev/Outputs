@@ -1,0 +1,8 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.1.1
+_src_path: git@github.com:jvil-dev/project-template.git
+profile: tool
+project_name: Outputs
+repo: jvil-dev/Outputs
+stack: swift-xcodebuild
+visibility: public
