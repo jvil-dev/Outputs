@@ -34,5 +34,7 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: ${{ matrix.language }}
-      - uses: github/codeql-action/autobuild@v3
+      # Autobuild fails on this project. CodeQL needs only one architecture and no tests.
+      - name: Build
+        run: xcodebuild build -project Outputs.xcodeproj -target Outputs -configuration Debug ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO
       - uses: github/codeql-action/analyze@v3
