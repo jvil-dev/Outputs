@@ -2,8 +2,6 @@
 
 Play a media file and send each of its audio tracks to one or two output devices at once, with a per-output delay to line up Bluetooth and wired speakers. Native macOS app in Swift and SwiftUI.
 
-[![CI](https://github.com/jvil-dev/Outputs/actions/workflows/ci.yml/badge.svg)](https://github.com/jvil-dev/Outputs/actions/workflows/ci.yml)
-
 ## Status
 
 Early rewrite. The Swift app opens a placeholder window only. The working reference is the Electron app in [`legacy/electron`](legacy/electron), which the Swift app is being built to match.

@@ -1,0 +1,8 @@
+# type(scope): imperative summary      72 characters at most, no issue number
+#   type:  feat | fix | chore | refactor | test | docs | ci
+#   scope: the affected area, or repo
+#   A breaking change puts ! before the colon.
+#
+# Why, in a sentence or two. Optional when the subject says it all.
+#
+# One concern per commit.

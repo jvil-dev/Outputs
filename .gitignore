@@ -14,3 +14,11 @@ node_modules/
 /.claude
 .vscode/
 .DS_Store
+.superpowers/
+.remember/
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
